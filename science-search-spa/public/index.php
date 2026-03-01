@@ -10,20 +10,71 @@ declare(strict_types=1);
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --brand-red:#b5121b; --brand-red-dark:#8f0f16; --panel:#f8f9fb; }
-    body { font-family:'Source Sans 3',sans-serif; background:#f4f6f9; color:#1f2933; }
+    :root {
+      --science-blue: #002b5c;
+      --science-blue-soft: #113f73;
+      --science-red: #ba0c2f;
+      --science-red-dark: #9f0a28;
+      --panel: #f8f9fb;
+      --border: #d7dde3;
+    }
 
-    .top-header{background:linear-gradient(95deg,var(--brand-red-dark),var(--brand-red));color:#fff;}
-    .brand-mark{font-size:1.65rem;font-weight:700}
+    body {
+      font-family:'Source Sans 3',sans-serif;
+      background:#f4f6f9;
+      color:#1f2933;
+    }
 
-    .main-menu-wrap { background:#fff; border-bottom:1px solid #d7dde3; }
+    .top-header {
+      background: linear-gradient(90deg, var(--science-blue), var(--science-blue-soft));
+      color:#fff;
+      box-shadow: 0 3px 12px rgba(10, 24, 42, .25);
+    }
+
+    .brand-wrap {
+      display:flex;
+      align-items:center;
+      gap:.75rem;
+    }
+
+    .brand-logo {
+      width:52px;
+      height:52px;
+      border-radius:12px;
+      border:2px solid #ffffff26;
+      background:#002e63;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      box-shadow: inset 0 0 0 1px #ffffff1a;
+    }
+
+    .brand-mark { font-size:1.6rem; font-weight:700; line-height:1; }
+    .brand-sub { font-size:.78rem; opacity:.85; letter-spacing:.35px; text-transform:uppercase; }
+
+    .science-btn, .btn-danger {
+      background: var(--science-red);
+      border-color: var(--science-red);
+      color:#fff;
+      font-weight:600;
+    }
+
+    .science-btn:hover, .btn-danger:hover {
+      background: var(--science-red-dark);
+      border-color: var(--science-red-dark);
+      color:#fff;
+    }
+
+    .main-menu-wrap { background:#fff; border-bottom:1px solid var(--border); }
     .main-menu { display:flex; flex-wrap:wrap; gap:.5rem; }
     .main-menu .btn { border-radius:0; font-weight:600; border-color:#ced4da; }
-    .main-menu .btn.active, .main-menu .btn:hover { color:#fff; background:var(--brand-red); border-color:var(--brand-red); }
+    .main-menu .btn.active, .main-menu .btn:hover { color:#fff; background:var(--science-red); border-color:var(--science-red); }
 
-    .hero{background:#fff;border-bottom:1px solid #dde2e8}
+    .hero { background:#fff; border-bottom:1px solid #dde2e8; }
+    .hero h1 { color:#10253f; }
 
-    .search-box { width:100%; border:1px solid #d7dde3; background:#fff; }
+    .search-box { width:100%; border:1px solid var(--border); background:#fff; }
     .search-row-1 { padding:.2rem .2rem 0 .2rem; }
     .search-input {
       width:100%; border:none; resize:none; font-size:1.03rem; line-height:1.45;
@@ -44,19 +95,33 @@ declare(strict_types=1);
       font-size:.84rem; color:#364152; display:inline-flex; align-items:center;
     }
 
-    .result-item{background:#fff;border:1px solid #d7dde3;margin-bottom:.8rem;padding:1rem}
-    .result-title{color:#0b63c9;font-size:1.12rem}
-    .result-meta{font-size:.92rem;color:#6f7881}
-    .metric-chip{background:#eef2f6;color:#2f3b46;font-size:.84rem;padding:.2rem .5rem;margin-right:.35rem;display:inline-block;margin-bottom:.2rem}
-    .nav-tabs .nav-link.active{color:var(--brand-red);border-color:transparent transparent var(--brand-red);font-weight:700}
-    .social-card{border-left:4px solid var(--brand-red);background:#fff;border:1px solid #d7dde3;padding:.8rem;margin-bottom:.7rem}
+    .result-item { background:#fff; border:1px solid var(--border); margin-bottom:.8rem; padding:1rem; }
+    .result-title { color:#0b63c9; font-size:1.12rem; }
+    .result-meta { font-size:.92rem; color:#6f7881; }
+    .metric-chip { background:#eef2f6; color:#2f3b46; font-size:.84rem; padding:.2rem .5rem; margin-right:.35rem; display:inline-block; margin-bottom:.2rem; }
+    .nav-tabs .nav-link.active { color:var(--science-red); border-color:transparent transparent var(--science-red); font-weight:700; }
+    .social-card { border-left:4px solid var(--science-red); background:#fff; border:1px solid var(--border); padding:.8rem; margin-bottom:.7rem; }
   </style>
 </head>
 <body>
 <div id="app">
   <header class="top-header py-3">
     <div class="container d-flex justify-content-between align-items-center">
-      <div class="brand-mark">Natmedlib OSci</div>
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 96 96" width="44" height="44" role="img">
+            <rect x="0" y="0" width="96" height="96" rx="18" fill="#002b5c"/>
+            <circle cx="48" cy="20" r="10" fill="#f5f5f5"/>
+            <path d="M20 56 L34 36 L48 40 L62 36 L76 56 Q79 61 74 61 L22 61 Q17 61 20 56 Z" fill="#f5f5f5"/>
+            <path d="M40 44 L56 44 L56 52 L64 52 L64 68 L56 68 L56 76 L40 76 L40 68 L32 68 L32 52 L40 52 Z" fill="#ba0c2f"/>
+            <rect x="20" y="83" width="56" height="4" rx="2" fill="#f5f5f5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-mark">Natmedlib OSci</div>
+          <div class="brand-sub">Open Science Discovery Platform</div>
+        </div>
+      </div>
       <small>OpenAlex-compatible filtering/search/sort</small>
     </div>
   </header>
@@ -152,7 +217,7 @@ declare(strict_types=1);
           <option value="publication_year:desc">publication_year:desc</option>
           <option value="publication_year:asc">publication_year:asc</option>
         </select>
-        <button class="btn btn-danger btn-sm ml-2" @click="runSearch(1)">Применить фильтры</button>
+        <button class="btn science-btn btn-sm ml-2" @click="runSearch(1)">Применить фильтры</button>
       </div>
     </div>
   </section>
